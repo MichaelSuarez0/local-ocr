@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.11.*"
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -436,18 +436,29 @@ wheels = [
 name = "paddle-pipeline"
 version = "0.1.0"
 source = { editable = "." }
+default-groups = ["cpu"]
 dependencies = [
     { name = "paddleocr" },
-    { name = "paddlepaddle-gpu" },
     { name = "paddlex" },
+]
+
+[package.dev-dependencies]
+cpu = [
+    { name = "paddlepaddle" },
+]
+gpu = [
+    { name = "paddlepaddle-gpu" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "paddleocr", specifier = ">=3.0.1" },
-    { name = "paddlepaddle-gpu", specifier = ">=3.3.1", index = "https://www.paddlepaddle.org.cn/packages/stable/cu126/" },
     { name = "paddlex", specifier = ">=3.0.1" },
 ]
+
+[package.metadata.requires-dev]
+cpu = [{ name = "paddlepaddle", specifier = ">=3.2.2,<3.3" }]
+gpu = [{ name = "paddlepaddle-gpu", specifier = ">=3.3.1", index = "https://www.paddlepaddle.org.cn/packages/stable/cu126/" }]
 
 [[package]]
 name = "paddleocr"
@@ -463,6 +474,24 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/97/b1/9454e886afa925067ce51de2e513d146524645888de299d51ddc1caa3100/paddleocr-3.7.0.tar.gz", hash = "sha256:9b81eb62cf37e590d4873e60262ff56f968ff9de6ce1f565749760ceb1c422e2", size = 3082862, upload-time = "2026-06-11T12:09:52.545Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d2/79/2ade66cf72074a3d2a013e2ba1f256d6116fec797b908fc1b4f9c320d8c4/paddleocr-3.7.0-py3-none-any.whl", hash = "sha256:c0f0a81ad4112727f30c6fcf986ac0ef6a120d31ee0991a01fae0357ee32d338", size = 146750, upload-time = "2026-06-11T12:09:51.204Z" },
+]
+
+[[package]]
+name = "paddlepaddle"
+version = "3.2.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "httpx" },
+    { name = "networkx" },
+    { name = "numpy" },
+    { name = "opt-einsum" },
+    { name = "pillow" },
+    { name = "protobuf" },
+    { name = "safetensors" },
+    { name = "typing-extensions" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/29/e8/dfbc67e971765c82b9e808296ba700dd2bbecc5e29d5e07e655fa23dab99/paddlepaddle-3.2.2-cp311-cp311-win_amd64.whl", hash = "sha256:7ee7a0783de00a50f89a959aabfa83dd969ccce57e2c53f92f4d592d1df1aceb", size = 101715828, upload-time = "2025-11-14T13:12:58.853Z" },
 ]
 
 [[package]]
